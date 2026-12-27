@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { contact, author } from '../data/content.js'
 import { Mail, Phone, Globe, GraduationCap, Github, Linkedin, Copy, Check } from './Icons.jsx'
-import { WaxSeal, PressedFlower, Rule, HoverNote } from './Decorations.jsx'
+import { PressedFlower, Rule, HoverNote } from './Decorations.jsx'
 import { Ext, chapter } from '../pages/shared.jsx'
 
 const icons = { mail: Mail, phone: Phone, globe: Globe, school: GraduationCap, github: Github, linkedin: Linkedin }
@@ -17,7 +17,7 @@ export function Invitation({ closeBook }) {
       <Rule />
       <p className="hand big" data-reveal>“{contact.invitation}”</p>
       <HoverNote note={`sealed with thanks for reading — ${author.name}`} side="below">
-        <WaxSeal label="JA" size={76} />
+        <img className="back-logo" src="/art/logo.webp" alt="JA monogram" />
       </HoverNote>
       <div className="project-links centered" data-reveal>
         <Ext href={contact.links[0].url} className="btn-ink filled"><Mail size={14} /> Write to me</Ext>

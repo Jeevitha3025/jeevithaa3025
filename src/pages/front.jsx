@@ -6,14 +6,14 @@ export function Frontispiece() {
   return (
     <div className="page-center">
       <p className="eyebrow" data-reveal>Ex libris</p>
-      <HoverNote note="pressed the day this book began" side="below">
-        <PressedFlower size={90} />
+      <HoverNote note="grown, one leaf at a time" side="below">
+        <img className="front-logo" src="/art/logo.webp" alt="JA monogram" />
       </HoverNote>
       <h2 className="display" data-reveal>{author.name}</h2>
       <p className="italic-lead" data-reveal>{author.tagline}</p>
       <Rule />
       <p className="small" data-reveal>{author.subtitle}</p>
-      <p className="hand" data-reveal>turn the page with the arrows, a swipe, or your keyboard →</p>
+      <p className="hand" data-reveal>scroll, swipe or use the arrows to turn the page →</p>
     </div>
   )
 }

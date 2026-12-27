@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 
 const flock = [
-  { color: '#c08b86', size: 26, ease: 0.055, dx: 26, dy: 18 },
-  { color: '#d6b25e', size: 19, ease: 0.035, dx: -30, dy: 30 },
-  { color: '#e9e0c6', size: 15, ease: 0.022, dx: 10, dy: -32 },
+  { filter: 'none', size: 38, ease: 0.055, dx: 30, dy: 20 },
+  { filter: 'hue-rotate(30deg) brightness(1.15)', size: 28, ease: 0.035, dx: -34, dy: 34 },
+  { filter: 'hue-rotate(185deg) brightness(1.2)', size: 23, ease: 0.022, dx: 10, dy: -38 },
 ]
 
 // Three butterflies that drift after the cursor, each a little lazier than the last.
@@ -48,13 +48,10 @@ export default function ButterflyCursor() {
 
   return flock.map((b, i) => (
     <div key={i} className="butterfly" ref={(el) => (refs.current[i] = el)} aria-hidden="true">
-      <svg width={b.size} height={b.size} viewBox="0 0 40 40" style={{ animationDelay: `${i * -0.13}s` }}>
-        <g className="wings" fill={b.color} stroke="#5a3e2b" strokeWidth=".9">
-          <path d="M20 19C12 4 2 6 4 14c1 6 9 7 16 6ZM20 19c8-15 18-13 16-5-1 6-9 7-16 6Z" />
-          <path d="M20 21c-9 0-14 5-11 11 4 5 10-1 11-11Zm0 0c9 0 14 5 11 11-4 5-10-1-11-11Z" opacity=".85" />
-        </g>
-        <path d="M20 14v18M20 15l-4-6M20 15l4-6" stroke="#4a3325" strokeWidth="1.4" fill="none" />
-      </svg>
+      <span className="fly" style={{ width: b.size, height: b.size, filter: b.filter }}>
+        <i className="wing l" style={{ animationDelay: `${i * -0.13}s` }} />
+        <i className="wing r" style={{ animationDelay: `${i * -0.13}s` }} />
+      </span>
     </div>
   ))
 }

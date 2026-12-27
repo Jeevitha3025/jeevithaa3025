@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLayout, useMediaQuery } from './hooks/useMedia.js'
+import { useScrollTurn, canScroll } from './hooks/useScrollTurn.js'
 import { pages, chapterStart } from './pages/index.js'
 import { projects } from './data/content.js'
 import MeadowEnvironment from './components/MeadowEnvironment.jsx'
@@ -97,19 +98,28 @@ export default function App() {
     return () => window.removeEventListener('keydown', key)
   }, [])
 
-  // Swipe on touch screens.
+  useScrollTurn({ next, prev, disabled: modal })
+
+  // Swipe on touch screens: sideways always, up and down once a page has no more to scroll.
   const touch = useRef(null)
   const onTouchStart = (e) => {
-    touch.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null
+    if (e.touches.length !== 1) return (touch.current = null)
+    const { clientX: x, clientY: y } = e.touches[0]
+    touch.current = { x, y, more: canScroll(e.target, 1), less: canScroll(e.target, -1) }
   }
   const onTouchEnd = (e) => {
-    if (!touch.current) return
-    const dx = e.changedTouches[0].clientX - touch.current.x
-    const dy = e.changedTouches[0].clientY - touch.current.y
+    const start = touch.current
+    if (!start) return
+    const dx = e.changedTouches[0].clientX - start.x
+    const dy = e.changedTouches[0].clientY - start.y
     touch.current = null
-    if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return
-    if (dx < 0) next()
-    else prev()
+    if (Math.abs(dx) >= 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) next()
+      else prev()
+    } else if (Math.abs(dy) >= 70 && Math.abs(dy) > Math.abs(dx) * 1.4) {
+      if (dy < 0 && !start.more) next()
+      if (dy > 0 && !start.less) prev()
+    }
   }
 
   const chapterId = pages[flip ? flip.to : page].chapter
@@ -147,7 +157,7 @@ export default function App() {
       {tocOpen && <TableOfContents onClose={() => setTocOpen(false)} goToChapter={goToChapter} />}
       {project && <ProjectInsert project={project} onClose={() => setProjectId(null)} reduced={reduced} />}
 
-      {!reduced && <FallingLeaves count={single ? 4 : 6} />}
+      {!reduced && <FallingLeaves count={single ? 3 : 4} />}
       {!reduced && finePointer && <ButterflyCursor />}
     </div>
   )
